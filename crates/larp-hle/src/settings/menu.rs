@@ -1734,10 +1734,12 @@ mod tests {
         };
         load(path.clone());
         assert_eq!(apply(0), 0);
+        // Left at default, a card without inline ray tracing gets low, not the title's value.
+        let default = if crate::settings::no_inline_rt() { 0 } else { 1 };
         for (actions, saved, title, current, next) in [
             (&[LEFT][..], "ultra", 0, 0, 3),
             (&[RIGHT, RIGHT][..], "low", 1, 3, 0),
-            (&[LEFT][..], "default", 1, 0, 1),
+            (&[LEFT][..], "default", 1, 0, default),
         ] {
             {
                 let mut guard = state();
